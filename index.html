@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tarjeta Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONOS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0f1a;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(180deg,#071b33,#000);
+  border-radius:28px;
+  padding:30px 22px;
+  color:#fff;
+  text-align:center;
+  box-shadow:0 0 35px rgba(0,200,255,.35);
+}
+
+/* FOTO */
+.photo img{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #00c8ff;
+  margin-bottom:15px;
+}
+
+/* TEXTO */
+h1{
+  margin:0;
+  font-size:26px;
+  font-weight:600;
+}
+
+h1 span{
+  display:block;
+  color:#00c8ff;
+  font-weight:700;
+}
+
+.role{
+  margin-top:6px;
+  font-size:15px;
+  opacity:.85;
+}
+
+/* BOTÓN */
+.btn-whatsapp{
+  margin:22px auto;
+  background:#00c8ff;
+  color:#000;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
+  border-radius:40px;
+  font-weight:700;
+  font-size:16px;
+  width:100%;
+  max-width:320px;
+}
+
+.hand{
+  animation:move 1s infinite alternate;
+  font-size:20px;
+}
+
+@keyframes move{
+  from{transform:translateX(0);}
+  to{transform:translateX(10px);}
+}
+.btn-pdf{
+  width:100%;
+  max-width:320px;
+  margin:10px auto 20px;
+  padding:14px;
+  border-radius:40px;
+  background:#ffffff;
+  color:#000;
+  font-weight:700;
+  font-size:15px;
+  border:none;
+  cursor:pointer;
+}
+
+/* SOLO PARA PDF */
+@media print{
+  body{
+    background:#fff;
+  }
+  .btn-whatsapp,
+  .btn-pdf{
+    display:none;
+  }
+}
+
+/* TEXTO */
+.about{
+  font-size:14.5px;
+  line-height:1.5;
+  margin:18px 0;
+}
+
+/* UBICACIÓN */
+.address{
+  display:inline-block;
+  color:#00c8ff;
+  text-decoration:none;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+/* REDES */
+.social{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin-bottom:25px;
+}
+
+.social a{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#00c8ff;
+  color:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  text-decoration:none;
+  animation:float 2s ease-in-out infinite;
+}
+
+.social a:nth-child(2){animation-delay:.2s}
+.social a:nth-child(3){animation-delay:.4s}
+.social a:nth-child(4){animation-delay:.6s}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+/* QR */
+.qr img{
+  width:150px;
+  margin-bottom:6px;
+}
+.qr p{
+  font-size:12px;
+  opacity:.75;
+}
+
+/* PC */
+@media(min-width:1024px){
+  body{
+    padding:40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- FOTO DE EJEMPLO -->
+  <div class="photo">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e"
+         alt="Foto">
+  </div>
+
+  <!-- NOMBRE -->
+  <h1>Francisco Javier
+    <span>Medina</span>
+  </h1>
+
+  <p class="role">Asesor Comercial Inmobiliario</p>
+
+  <!-- WHATSAPP -->
+  <a class="btn-whatsapp"
+     href="https://wa.me/5210000000000"
+     target="_blank">
+     <span class="hand">👉</span>
+     Contáctame por WhatsApp
+  </a>
+<button class="btn-pdf" onclick="window.print()">
+  📄 Descargar PDF
+</button>
+
+  <!-- DESCRIPCIÓN -->
+  <p class="about">
+    Asesor comercial con amplia experiencia en el ramo de bienes raíces.
+    Me especializo en acompañar a mis clientes durante todo el proceso
+    para que encuentren su nueva casa de forma segura y confiable.
+  </p>
+
+  <!-- UBICACIÓN -->
+  <a class="address"
+     href="https://www.google.com/maps?q=Guadalajara+Jalisco"
+     target="_blank">
+     📍 Ver ubicación
+  </a>
+
+  <!-- REDES -->
+  <div class="social">
+    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+  </div>
+
+  <!-- QR -->
+  <div class="qr">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://tusitio.com">
+    <p>Escanea para guardar contacto</p>
+  </div>
+
+</div>
+
+</body>
+</html>
